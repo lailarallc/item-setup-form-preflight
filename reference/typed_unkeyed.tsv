@@ -13,7 +13,7 @@ case-study/index.html:364	2 of 50 / 4%	2	SKUs missing country of origin	data/cin
 case-study/index.html:374	2 of 50 / 4%	2	SKUs missing pallet weight (UNFI, KeHE)	data/cinderhaven/product_master.csv col pallet_weight_lb	repo-export	yes
 case-study/index.html:445	~$93K	92800	deferred revenue, illustrative (29 SKUs x $800/wk x 4 wk)	inline arithmetic case-study/index.html:450-451 from assumed $800/week/SKU velocity	fixed-input	no
 case-study/index.html:450	$800/week/SKU	800	illustrative velocity per SKU per week	stated assumption	assumption	no
-case-study/index.html:451	$92,800	92800	deferred revenue, 4-week delay on 29 SKUs	29 x 800 x 4, case-study/index.html:450	fixed-input	yes
+case-study/index.html:451	$92,800	92800	deferred revenue, 4-week delay on 29 SKUs [not a keyable figure: illustrative arithmetic (29 SKUs x $800 x 4 weeks)]	29 x 800 x 4, case-study/index.html:450	fixed-input	no
 case-study/index.html:479	$4,350–$14,500	4350	slotting exposure per retailer, 29 SKUs x $150 (high 29 x $500 = 14,500)	inline arithmetic from assumed $150-$500 per SKU slotting	fixed-input	no
 case-study/index.html:506	$2,250–$3,600	2250	rework labor, 50-80 hrs x $45/hr (high 3,600)	inline arithmetic from assumed $45/hour blended ops cost	fixed-input	no
 case-study/index.html:77	$5.99 MSRP	5.99	CHP-PS-001 Stone Ground Mustard MSRP	data/cinderhaven/product_master.csv row CHP-PS-001 col msrp	repo-export	no
