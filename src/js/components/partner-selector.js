@@ -14,7 +14,7 @@ const PARTNERS = [
   {
     id: 'walmart',
     name: 'Walmart',
-    desc: 'Item 360 product setup',
+    desc: "The retailer's item setup system",
     gtin: 'Consumer-unit UPC-12',
   },
   {
