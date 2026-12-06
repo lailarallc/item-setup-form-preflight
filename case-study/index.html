@@ -38,7 +38,7 @@
         Cinderhaven Provisions: 50 SKUs, Four Partners, One Product Master
       </h1>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6;">
-        A specialty food brand preparing to launch across Walmart, Costco, UNFI,
+        A specialty food brand preparing to launch across a national mass retailer, Costco, UNFI,
         and KeHE discovers that the same product master produces different outcomes
         for each partner. The pre-flight engine quantifies the gap before a single
         form goes out the door.
@@ -56,7 +56,7 @@
       </h2>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 24px;">
         Cinderhaven's Stone Ground Mustard (CHP-PS-001) is a Pantry Staples item
-        listed with UNFI, KeHE, Walmart, and DTC. Its product master record has
+        listed with UNFI, KeHE, the national mass retailer, and DTC. Its product master record has
         case dimensions, case weight, brand owner, and country of origin. On paper,
         it looks complete. The pre-flight engine tells a different story.
       </p>
@@ -112,13 +112,13 @@
         Retailer pair: national retailer vs club retailer
       </h3>
       <div class="grid gap-4" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
-        <!-- Walmart -->
+        <!-- National mass retailer -->
         <div
           class="border font-sans"
           style="border-color: var(--color-red-42); background-color: var(--color-status-fail-bg); border-radius: var(--radius-standard); padding: 20px;"
         >
           <div class="flex items-center justify-between" style="margin-bottom: 12px;">
-            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">Walmart</p>
+            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">National mass retailer</p>
             <span
               class="text-[12px] font-semibold px-2 py-0.5"
               style="background-color: var(--color-status-fail-text); color: #ffffff; border-radius: var(--radius-standard);"
@@ -130,8 +130,8 @@
           <p class="text-[13px]" style="color: var(--color-london-35);">
             CHP-PS-001's UPC (614140000103) has an invalid check
             digit&thinsp;&mdash;&thinsp;the last digit is 3, but should be 5.
-            Walmart's item setup system will reject this on ingestion.
-            The valid GTIN-14 is irrelevant&thinsp;&mdash;&thinsp;Walmart indexes on consumer-unit barcode.
+            The national mass retailer's item setup system will reject this on ingestion.
+            The valid GTIN-14 is irrelevant: the national mass retailer indexes on consumer-unit barcode.
           </p>
         </div>
 
@@ -215,10 +215,10 @@
         style="border-color: var(--color-chicago-20); background-color: #ffffff; padding: 12px 16px; color: var(--color-london-20); line-height: 1.6; max-width: var(--width-body);"
       >
         The same product, the same master record, produces one failure and three
-        passes. The divergence is structural: Walmart indexes on consumer-unit
+        passes. The divergence is structural: the national mass retailer indexes on consumer-unit
         UPC-12; Costco, UNFI, and KeHE index on case-level GTIN-14. CHP-PS-004
-        (Extra Virgin Olive Oil) inverts the pattern&thinsp;&mdash;&thinsp;valid
-        UPC-12, corrupt GTIN-14&thinsp;&mdash;&thinsp;passing Walmart and failing
+        (Extra Virgin Olive Oil) inverts the pattern, with a valid
+        UPC-12 and a corrupt GTIN-14, passing the national mass retailer and failing
         the other three. Without a pre-flight check, Cinderhaven would discover
         this at submission time, after the forms are filled out, after the broker
         has been briefed.
@@ -249,7 +249,7 @@
         >
           <p class="font-serif text-[28px] font-bold" style="color: var(--color-status-fail-text);">29</p>
           <p class="text-[12px] font-semibold" style="color: var(--color-london-35);">would bounce</p>
-          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">Walmart</p>
+          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">National mass retailer</p>
         </div>
         <div
           class="border font-sans text-center"
@@ -280,7 +280,7 @@
       <!-- ── Channel scoping ── -->
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 15px; line-height: 1.6; margin-bottom: 32px;">
         Cinderhaven ships through 10 channels. This analysis covers
-        four&thinsp;&mdash;&thinsp;the two largest retailers (Walmart and Costco)
+        four: the two largest retailers (the national mass retailer and Costco)
         and the two largest natural-channel distributors (UNFI and KeHE). These
         four represent the critical path to national shelf presence. The remaining
         channels use overlapping but distinct schemas not yet modeled in the engine.
@@ -330,7 +330,7 @@
           class="grid text-[13px]"
           style="grid-template-columns: 2fr 1fr 1fr; padding: 10px 16px; border-bottom: 1px solid var(--color-london-85);"
         >
-          <span style="color: var(--color-london-20);">UPC-12 invalid check digit (Walmart)</span>
+          <span style="color: var(--color-london-20);">UPC-12 invalid check digit (national mass retailer)</span>
           <span style="color: var(--color-status-fail-text); font-weight: 600;">10 of 50</span>
           <span style="color: var(--color-status-fail-text); font-weight: 600;">20%</span>
         </div>
@@ -397,7 +397,7 @@
         corruption that passes a column-count check but fails barcode validation.
       </p>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 24px;">
-        This creates an asymmetry. Walmart reads the UPC-12 column and requires
+        This creates an asymmetry. The national mass retailer reads the UPC-12 column and requires
         a valid consumer-unit barcode; 10 SKUs fail. Costco, UNFI, and KeHE read
         the GTIN-14 column and require a valid case-level barcode; 8
         SKUs fail&thinsp;&mdash;&thinsp;a different set. The fix is
@@ -432,7 +432,7 @@
       </h3>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 24px;">
         Form rejection is not a paperwork inconvenience. It is a revenue event
-        with compounding consequences. Using Walmart's 29-SKU bounce count as the
+        with compounding consequences. Using the national mass retailer's 29-SKU bounce count as the
         worst-case baseline:
       </p>
 
