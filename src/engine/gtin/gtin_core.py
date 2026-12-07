@@ -359,7 +359,7 @@ def analyze_hierarchy(results: list[GTINResult]) -> dict:
                 ),
                 retailer_impact=(
                     "Walmart requires a complete hierarchy (each -> case -> pallet). "
-                    "A case GTIN without a matching unit will fail Item 360 setup."
+                    "A case GTIN without a matching unit will fail setup in the retailer's item setup system."
                 ),
             ))
 

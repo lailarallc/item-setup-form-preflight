@@ -1,6 +1,6 @@
 partner: walmart
 display_name: "Walmart"
-description: "Walmart Item 360 item setup requirements"
+description: "Walmart's item setup system requirements"
 
 required_fields:
   - name: product_name
