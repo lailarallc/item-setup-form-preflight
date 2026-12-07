@@ -38,8 +38,8 @@
         Cinderhaven Provisions: 50 SKUs, Four Partners, One Product Master
       </h1>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6;">
-        A specialty food brand preparing to launch across a national mass retailer, Costco, UNFI,
-        and KeHE discovers that the same product master produces different outcomes
+        A specialty food brand preparing to launch across a national mass retailer, a club retailer,
+        Distributor A and Distributor B discovers that the same product master produces different outcomes
         for each partner. The pre-flight engine quantifies the gap before a single
         form goes out the door.
       </p>
@@ -56,7 +56,7 @@
       </h2>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 24px;">
         Cinderhaven's Stone Ground Mustard (CHP-PS-001) is a Pantry Staples item
-        listed with UNFI, KeHE, the national mass retailer, and DTC. Its product master record has
+        listed with Distributor A, Distributor B, the national mass retailer, and DTC. Its product master record has
         case dimensions, case weight, brand owner, and country of origin. On paper,
         it looks complete. The pre-flight engine tells a different story.
       </p>
@@ -135,13 +135,13 @@
           </p>
         </div>
 
-        <!-- Costco -->
+        <!-- Club retailer -->
         <div
           class="border font-sans"
           style="border-color: var(--color-hk-85); background-color: var(--color-status-pass-bg); border-radius: var(--radius-standard); padding: 20px;"
         >
           <div class="flex items-center justify-between" style="margin-bottom: 12px;">
-            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">Costco</p>
+            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">Club retailer</p>
             <span
               class="text-[12px] font-semibold px-2 py-0.5"
               style="background-color: var(--color-status-pass-text); color: #ffffff; border-radius: var(--radius-standard);"
@@ -163,13 +163,13 @@
         Distributor pair: two distributors
       </h3>
       <div class="grid gap-4" style="grid-template-columns: 1fr 1fr; margin-bottom: 24px;">
-        <!-- UNFI -->
+        <!-- Distributor A -->
         <div
           class="border font-sans"
           style="border-color: var(--color-hk-85); background-color: var(--color-status-pass-bg); border-radius: var(--radius-standard); padding: 20px;"
         >
           <div class="flex items-center justify-between" style="margin-bottom: 12px;">
-            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">UNFI</p>
+            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">Distributor A</p>
             <span
               class="text-[12px] font-semibold px-2 py-0.5"
               style="background-color: var(--color-status-pass-text); color: #ffffff; border-radius: var(--radius-standard);"
@@ -180,19 +180,19 @@
           </p>
           <p class="text-[13px]" style="color: var(--color-london-35);">
             Valid GTIN-14, complete case dimensions, all required logistics
-            and compliance fields present. UNFI reads the GTIN-14
-            column&thinsp;&mdash;&thinsp;the invalid consumer-unit barcode
+            and compliance fields present. Distributor A reads the GTIN-14
+            column, so the invalid consumer-unit barcode
             does not affect this submission.
           </p>
         </div>
 
-        <!-- KeHE -->
+        <!-- Distributor B -->
         <div
           class="border font-sans"
           style="border-color: var(--color-hk-85); background-color: var(--color-status-pass-bg); border-radius: var(--radius-standard); padding: 20px;"
         >
           <div class="flex items-center justify-between" style="margin-bottom: 12px;">
-            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">KeHE</p>
+            <p class="text-[14px] font-semibold" style="color: var(--color-london-5);">Distributor B</p>
             <span
               class="text-[12px] font-semibold px-2 py-0.5"
               style="background-color: var(--color-status-pass-text); color: #ffffff; border-radius: var(--radius-standard);"
@@ -202,8 +202,8 @@
             Requires case-level GTIN-14 for new item setup
           </p>
           <p class="text-[13px]" style="color: var(--color-london-35);">
-            Same pattern as UNFI. Both distributors share the case-level
-            barcode requirement. A product that clears UNFI will clear KeHE
+            Same pattern as Distributor A. Both distributors share the case-level
+            barcode requirement. A product that clears Distributor A will clear Distributor B
             on the barcode gate.
           </p>
         </div>
@@ -216,7 +216,7 @@
       >
         The same product, the same master record, produces one failure and three
         passes. The divergence is structural: the national mass retailer indexes on consumer-unit
-        UPC-12; Costco, UNFI, and KeHE index on case-level GTIN-14. CHP-PS-004
+        UPC-12; the club retailer, Distributor A and Distributor B index on case-level GTIN-14. CHP-PS-004
         (Extra Virgin Olive Oil) inverts the pattern, with a valid
         UPC-12 and a corrupt GTIN-14, passing the national mass retailer and failing
         the other three. Without a pre-flight check, Cinderhaven would discover
@@ -257,7 +257,7 @@
         >
           <p class="font-serif text-[28px] font-bold" style="color: var(--color-status-fail-text);">26</p>
           <p class="text-[12px] font-semibold" style="color: var(--color-london-35);">would bounce</p>
-          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">Costco</p>
+          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">Club retailer</p>
         </div>
         <div
           class="border font-sans text-center"
@@ -265,7 +265,7 @@
         >
           <p class="font-serif text-[28px] font-bold" style="color: var(--color-status-fail-text);">26</p>
           <p class="text-[12px] font-semibold" style="color: var(--color-london-35);">would bounce</p>
-          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">UNFI</p>
+          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">Distributor A</p>
         </div>
         <div
           class="border font-sans text-center"
@@ -273,15 +273,15 @@
         >
           <p class="font-serif text-[28px] font-bold" style="color: var(--color-status-fail-text);">26</p>
           <p class="text-[12px] font-semibold" style="color: var(--color-london-35);">would bounce</p>
-          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">KeHE</p>
+          <p class="text-[13px] font-semibold" style="color: var(--color-london-5);">Distributor B</p>
         </div>
       </div>
 
       <!-- ── Channel scoping ── -->
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 15px; line-height: 1.6; margin-bottom: 32px;">
         Cinderhaven ships through 10 channels. This analysis covers
-        four: the two largest retailers (the national mass retailer and Costco)
-        and the two largest natural-channel distributors (UNFI and KeHE). These
+        four: the two largest retailers (the national mass retailer and the club retailer)
+        and the two largest natural-channel distributors (Distributor A and Distributor B). These
         four represent the critical path to national shelf presence. The remaining
         channels use overlapping but distinct schemas not yet modeled in the engine.
       </p>
@@ -315,12 +315,12 @@
           <span style="color: var(--color-status-fail-text); font-weight: 600;">36%</span>
         </div>
 
-        <!-- Club pack dimensions (Costco) -->
+        <!-- Club pack dimensions (club retailer) -->
         <div
           class="grid text-[13px]"
           style="grid-template-columns: 2fr 1fr 1fr; padding: 10px 16px; border-bottom: 1px solid var(--color-london-85);"
         >
-          <span style="color: var(--color-london-20);">Club pack dimensions (Costco)</span>
+          <span style="color: var(--color-london-20);">Club pack dimensions (club retailer)</span>
           <span style="color: var(--color-status-fail-text); font-weight: 600;">18 of 50</span>
           <span style="color: var(--color-status-fail-text); font-weight: 600;">36%</span>
         </div>
@@ -340,7 +340,7 @@
           class="grid text-[13px]"
           style="grid-template-columns: 2fr 1fr 1fr; padding: 10px 16px; border-bottom: 1px solid var(--color-london-85);"
         >
-          <span style="color: var(--color-london-20);">GTIN-14 invalid check digit (Costco, UNFI, KeHE)</span>
+          <span style="color: var(--color-london-20);">GTIN-14 invalid check digit (club retailer, Distributor A, Distributor B)</span>
           <span style="color: var(--color-status-warn-text); font-weight: 600;">8 of 50</span>
           <span style="color: var(--color-status-warn-text); font-weight: 600;">16%</span>
         </div>
@@ -370,7 +370,7 @@
           class="grid text-[13px]"
           style="grid-template-columns: 2fr 1fr 1fr; padding: 10px 16px;"
         >
-          <span style="color: var(--color-london-20);">Pallet weight (UNFI, KeHE)</span>
+          <span style="color: var(--color-london-20);">Pallet weight (Distributor A, Distributor B)</span>
           <span style="color: var(--color-status-warn-text); font-weight: 600;">2 of 50</span>
           <span style="color: var(--color-status-warn-text); font-weight: 600;">4%</span>
         </div>
@@ -398,9 +398,9 @@
       </p>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 24px;">
         This creates an asymmetry. The national mass retailer reads the UPC-12 column and requires
-        a valid consumer-unit barcode; 10 SKUs fail. Costco, UNFI, and KeHE read
+        a valid consumer-unit barcode; 10 SKUs fail. The club retailer, Distributor A and Distributor B read
         the GTIN-14 column and require a valid case-level barcode; 8
-        SKUs fail&thinsp;&mdash;&thinsp;a different set. The fix is
+        SKUs fail, a different set. The fix is
         straightforward&thinsp;&mdash;&thinsp;recalculate or re-source the
         corrupted check digits&thinsp;&mdash;&thinsp;but without a pre-flight
         check, the failure surfaces only when the form is rejected.
@@ -412,7 +412,7 @@
         The shared-gap pattern
       </h3>
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 16px;">
-        Costco, UNFI, and KeHE produce identical bounce counts: 26 of 50.
+        The club retailer, Distributor A and Distributor B produce identical bounce counts: 26 of 50.
         All three read the same GTIN-14 column and share overlapping logistics
         requirements. The 26 failing SKUs are the same 26 across all three
         partners.
