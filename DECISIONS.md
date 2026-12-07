@@ -141,6 +141,11 @@ Each entry:
 
 ---
 
+### 2026-12-06 — Name no retailer item setup system without an open source; the case study uses partner labels (Shawn)
+- **Why:** Neither "Item 360" nor "Supplier One" could be confirmed on a page that opens without a login. The case study shows Cinderhaven dollar figures, so the batch rule bars real retailer names there.
+- **Scope:** case-study/index.html (all partner names: national mass retailer, club retailer, Distributor A, Distributor B), src/js/components/partner-selector.js, src/engine/gtin/gtin_core.py hierarchy message, src/schemas/walmart.yaml description.
+- **Do not:** write "Item 360" or "Supplier One" on a user-facing surface, or put Walmart, Costco, UNFI or KeHE back in the case study. The tool's partner selector and schema names stay as they are (no Cinderhaven dollar figure).
+
 ## Reversed / Superseded
 
 When a decision is overturned:
