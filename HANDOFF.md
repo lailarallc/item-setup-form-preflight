@@ -126,6 +126,6 @@ SQLite/pytest/Ruff). Ready for /clarify to scope the build arc.
 
 **Did:** Could not confirm the name on any page that opens: Walmart's corporate supplier pages name Supplier One only as a tools portal; the item setup guide and itemmanager.helpdocs.io both redirect to a login (fetcher and Chrome). Per Shawn's final ruling, PR 4 says "the retailer's item setup system" (partner selector, GTIN hierarchy message) or names the partner (schema description). The case study, which shows Cinderhaven dollar figures, now uses partner labels throughout: national mass retailer, club retailer, Distributor A, Distributor B. Tests, planning docs and config names unchanged. 127 + 14 tests pass; build clean; case study checked at 1440 and 375px (the "national mass retailer" stat label wraps to three lines, no overflow).
 
-**State:** PR 4 (`fix/item-setup-system-name`, head 1ec6da5) open, CI green, not merged. Worktree `published/isfp-item-setup-name` kept for it.
+**State:** PR 4 (`fix/item-setup-system-name`) merged by Shawn. Branch deleted locally, worktree removed.
 
-**Next:** Merge PR 4 on Shawn's "merge", then remove the worktree and delete the branch. CLAUDE.md, engagement.demo.yml, docs and tests still say "Item 360" (left by ruling).
+**Next:** CLAUDE.md, engagement.demo.yml, docs and tests still say "Item 360" (left by ruling).
