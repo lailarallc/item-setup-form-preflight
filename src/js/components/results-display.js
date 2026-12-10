@@ -41,7 +41,7 @@ export default () => ({
   get mailtoLink() {
     const s = this.summary
     const partner = this.partnerName || 'my retailer'
-    const subject = `Item setup pre-flight — ${partner}`
+    const subject = `Item setup pre-flight: ${partner}`
     const body =
       'Hi Shawn,\r\n\r\n' +
       `I ran my product master through your ${partner} item-setup pre-flight and got:\r\n\r\n` +
@@ -63,14 +63,14 @@ export default () => ({
   get cleanMailtoLink() {
     const s = this.summary
     const partner = this.partnerName || 'my retailer'
-    const subject = `Item setup pre-flight — ${partner}`
+    const subject = `Item setup pre-flight: ${partner}`
     const body =
       'Hi Shawn,\r\n\r\n' +
       `My product master passed your ${partner} item-setup pre-flight:\r\n\r\n` +
       `Partner: ${partner}\r\n` +
       ` Rows checked: ${s.totalRows || 0}\r\n` +
       ` Rows passing: ${s.passing || 0}\r\n\r\n` +
-      'My file is attached — can you run the same check against my other retailers and my full product master?\r\n\r\n' +
+      'My file is attached. Can you run the same check against my other retailers and my full product master?\r\n\r\n' +
       'Thanks,\r\n'
     return `mailto:shawn@lailarallc.com?subject=${encodeURIComponent(
       subject,

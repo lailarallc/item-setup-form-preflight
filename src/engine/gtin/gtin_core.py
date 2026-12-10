@@ -249,7 +249,7 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
                 severity=Severity.INFO,
                 code="CASE_LEVEL",
                 message=(
-                    f"GTIN-14 with indicator digit {indicator} — this identifies "
+                    f"GTIN-14 with indicator digit {indicator}. This identifies "
                     f"a packaging level (case/inner pack/pallet)."
                 ),
                 recommendation=(
@@ -267,7 +267,7 @@ def validate_single_gtin(raw: str, row_number: int) -> GTINResult:
         result.issues.append(Issue(
             severity=Severity.CRITICAL,
             code="ALL_ZEROS",
-            message="GTIN is all zeros — this is a placeholder, not a real GTIN.",
+            message="GTIN is all zeros. This is a placeholder, not a real GTIN.",
             recommendation="Replace with a valid GTIN from your GS1 registration.",
             retailer_impact="No retailer will accept an all-zero GTIN.",
         ))
