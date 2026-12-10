@@ -361,7 +361,7 @@ def _compute_channel_annotation(
     if diff > 10:
         return (
             f"{d_a} and {d_b} share {d_pct}% of their required fields "
-            f"vs. {r_pct}% for {r_a} and {r_b} — a common pattern among "
+            f"vs. {r_pct}% for {r_a} and {r_b}, a common pattern among "
             f"broadline distributors whose warehouse-receiving workflows "
             f"converge on similar data requirements."
         )
