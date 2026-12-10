@@ -332,7 +332,7 @@
             <span
               class="text-[12px]"
               :style="{ 'color': entry.confidence >= 0.8 ? 'var(--color-status-pass-text)' : entry.confidence > 0 ? 'var(--color-status-warn-text)' : 'var(--color-london-35)' }"
-              x-text="entry.confidence > 0 ? (entry.confidence * 100).toFixed(0) + '%' : '—'"
+              x-text="entry.confidence > 0 ? (entry.confidence * 100).toFixed(0) + '%' : 'n/a'"
             ></span>
           </div>
         </template>
