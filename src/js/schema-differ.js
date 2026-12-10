@@ -182,7 +182,7 @@ function computeChannelAnnotation(retailerPair, distributorPair) {
   if (diff > 10) {
     return (
       `${dA} and ${dB} share ${dPct}% of their required fields ` +
-      `vs. ${rPct}% for ${rA} and ${rB} — a common pattern among ` +
+      `vs. ${rPct}% for ${rA} and ${rB}, a common pattern among ` +
       `broadline distributors whose warehouse-receiving workflows ` +
       `converge on similar data requirements.`
     )

@@ -48,7 +48,7 @@
       <p class="font-sans" style="color: var(--color-london-35); max-width: var(--width-body); font-size: 17px; line-height: 1.6;">
         Drop a product master (Excel or CSV), pick a retailer or distributor,
         and get a plain-English verdict on exactly which fields will bounce and why.
-        Everything runs in your browser — the file never leaves this page.
+        Everything runs in your browser. The file never leaves this page.
       </p>
     </header>
 
@@ -133,7 +133,7 @@
           Drop Excel or CSV here
         </p>
         <p class="text-[14px] mt-2" style="color: var(--color-london-35);">
-          or click to browse — .csv and .xlsx accepted
+          or click to browse, .csv and .xlsx accepted
         </p>
       </div>
 
@@ -332,7 +332,7 @@
             <span
               class="text-[12px]"
               :style="{ 'color': entry.confidence >= 0.8 ? 'var(--color-status-pass-text)' : entry.confidence > 0 ? 'var(--color-status-warn-text)' : 'var(--color-london-35)' }"
-              x-text="entry.confidence > 0 ? (entry.confidence * 100).toFixed(0) + '%' : '—'"
+              x-text="entry.confidence > 0 ? (entry.confidence * 100).toFixed(0) + '%' : 'n/a'"
             ></span>
           </div>
         </template>
