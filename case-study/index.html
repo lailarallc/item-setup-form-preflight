@@ -129,7 +129,7 @@
           </p>
           <p class="text-[13px]" style="color: var(--color-london-35);">
             CHP-PS-001's UPC (614140000103) has an invalid check
-            digit&thinsp;&mdash;&thinsp;the last digit is 3, but should be 5.
+            digit: the last digit is 3, but should be 5.
             The national mass retailer's item setup system will reject this on ingestion.
             The valid GTIN-14 is irrelevant: the national mass retailer indexes on consumer-unit barcode.
           </p>
@@ -377,11 +377,11 @@
       </div>
 
       <p class="font-sans text-[11px]" style="color: var(--color-london-35); font-style: italic; margin-bottom: 32px;">
-        Club pack dimension gaps map exactly to case dimension gaps&thinsp;&mdash;&thinsp;the
+        Club pack dimension gaps map exactly to case dimension gaps. The
         same 18 SKUs appear in both rows. Club pack measurements are derived from case
         dimensions; any gap in the source propagates to the derived fields.
-        UPC-12 and GTIN-14 check-digit failures are independent&thinsp;&mdash;&thinsp;different
-        SKUs fail each barcode standard.
+        UPC-12 and GTIN-14 check-digit failures are independent:
+        different SKUs fail each barcode standard.
       </p>
 
 
@@ -392,7 +392,7 @@
       <p class="font-sans" style="color: var(--color-london-20); max-width: var(--width-body); font-size: 17px; line-height: 1.6; margin-bottom: 16px;">
         The product master stores two barcode columns: a 14-digit GTIN-14 for
         case-level identification and a 12-digit UPC-A for consumer-unit scanning.
-        Both columns are fully populated&thinsp;&mdash;&thinsp;no blanks. But 10
+        Both columns are fully populated, no blanks. But 10
         UPC-12 values and 8 GTIN-14 values have invalid check digits, the kind of
         corruption that passes a column-count check but fails barcode validation.
       </p>
@@ -401,8 +401,8 @@
         a valid consumer-unit barcode; 10 SKUs fail. The club retailer, Distributor A and Distributor B read
         the GTIN-14 column and require a valid case-level barcode; 8
         SKUs fail, a different set. The fix is
-        straightforward&thinsp;&mdash;&thinsp;recalculate or re-source the
-        corrupted check digits&thinsp;&mdash;&thinsp;but without a pre-flight
+        straightforward: recalculate or re-source the
+        corrupted check digits. But without a pre-flight
         check, the failure surfaces only when the form is rejected.
       </p>
 
@@ -449,7 +449,7 @@
           <p class="text-[13px]" style="color: var(--color-london-20); line-height: 1.5;">
             At an illustrative velocity of $800/week/SKU across the launch set,
             a 4-week delay on 29 SKUs represents roughly $92,800 in deferred
-            revenue. This is not lost revenue&thinsp;&mdash;&thinsp;it is revenue
+            revenue. This is not lost revenue. It is revenue
             that arrives a month late, cascading through quarterly targets.
           </p>
         </div>
@@ -459,7 +459,7 @@
           class="border font-sans"
           style="border-color: var(--color-london-85); border-radius: var(--radius-standard); padding: 20px;"
         >
-          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">6&ndash;12 months</p>
+          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">6-12 months</p>
           <p class="text-[14px] font-semibold" style="color: var(--color-london-35); margin-bottom: 8px;">
             Wait if the reset window closes
           </p>
@@ -476,7 +476,7 @@
           class="border font-sans"
           style="border-color: var(--color-london-85); border-radius: var(--radius-standard); padding: 20px;"
         >
-          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">$4,350&ndash;$14,500</p>
+          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">$4,350-$14,500</p>
           <p class="text-[14px] font-semibold" style="color: var(--color-london-35); margin-bottom: 8px;">
             Slotting exposure per retailer
           </p>
@@ -494,16 +494,16 @@
           class="border font-sans"
           style="border-color: var(--color-london-85); border-radius: var(--radius-standard); padding: 20px;"
         >
-          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">50&ndash;80 hrs</p>
+          <p class="font-serif text-[28px] font-bold" style="color: var(--color-london-5);">50-80 hrs</p>
           <p class="text-[14px] font-semibold" style="color: var(--color-london-35); margin-bottom: 8px;">
             Rework labor across four partners
           </p>
           <p class="text-[13px]" style="color: var(--color-london-20); line-height: 1.5;">
             Diagnosing rejections, re-collecting data, re-filling forms, and
-            re-submitting across four partners is not one task&thinsp;&mdash;&thinsp;it
+            re-submitting across four partners is not one task. It
             is four parallel tasks with different contacts, different portals,
             and different turnaround times. At $45/hour blended ops cost, that
-            is $2,250&ndash;$3,600 in labor alone.
+            is $2,250-$3,600 in labor alone.
           </p>
         </div>
       </div>
@@ -532,7 +532,7 @@
         Every number on this page was produced by the same validation engine
         available in the readiness tool. The partner schemas that define what
         each retailer and distributor requires are visible in the schema diff
-        view. Both run entirely in-browser&thinsp;&mdash;&thinsp;no data leaves
+        view. Both run entirely in-browser. No data leaves
         your machine.
       </p>
 
@@ -566,7 +566,7 @@
           </p>
           <p class="text-[14px]" style="color: var(--color-london-20); line-height: 1.5;">
             Compare item-setup field requirements across partners. Retailer vs
-            retailer, distributor vs distributor&thinsp;&mdash;&thinsp;see where
+            retailer, distributor vs distributor: see where
             the schemas align and where they diverge.
           </p>
         </a>
