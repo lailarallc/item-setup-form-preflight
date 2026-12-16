@@ -98,6 +98,34 @@ to the next.
 
 ---
 
+## Improvement arc — 2026-12-16 (/improve batch, unattended)
+
+**Goal:** Improvement pass: make the audit CLI runnable as documented, retire Pydantic remnants, and put the tests/ suite under CI.
+
+**Why this arc, why now:** Scheduled /improve batch on 2026-12-16 (last review: 2026-09-23 audit-only, next due 2026-12-22). No owner interview (batch rule); the 2026-09-23 audit findings stand in for owner concerns. Audit found: the CLI module was a silent no-op under `python -m`, README/CLAUDE.md/pyproject still named Pydantic, and the 114-test tests/ suite ran in no CI workflow. Gitleaks: clean (88 commits, tree).
+
+**Tasks:**
+- [x] `__main__` guard in src/cli/audit.py + module-entrypoint tests
+- [x] Drop unused pydantic dependency; fix README, CLAUDE.md, golden.yml and two code comments
+- [x] README shows the CLI command, flags and exit codes
+- [x] New tests.yml runs `python -m pytest tests -q`
+- [x] Code review (ce-code-review, report-only); fix confirmed findings
+
+**Out of scope (deferred, with reason):**
+- SheetJS `xlsx` 0.18.5 advisories (CVE-2023-30533, CVE-2024-22363): the fix is a dependency source change to the SheetJS CDN build; batch rule bars new installs. Logged under Needs you.
+- `item-preflight` console script: the wheel ships `cli/` and `engine/` as top-level packages, so `src.cli.audit:cli` cannot resolve. Fixing it means a package-layout change; README documents the module form instead.
+- nginx security headers (CSP, nosniff): a CSP must allow the Pyodide CDN and WebAssembly and needs a live browser check; `add_header` in each location block also overrides server-level headers. Not verifiable in this pass.
+- 67 Ruff errors (Sept count): ruff is not installed on this machine; not re-counted.
+- `superfly/flyctl-actions/setup-flyctl@master` unpinned and client-mode.yml stale: deploy workflow / fleet-copied file. Logged under Needs you.
+- docs/solutions/…pyodide-web-worker… still recommends pinning pydantic: protected pipeline doc; refresh with /ce-compound-refresh.
+
+**Definition of done:**
+- [x] `python -m src.cli.audit --help` lists the `audit` command; a module run on a failing master exits 2 (tests/test_cli.py::TestModuleEntrypoint)
+- [x] `grep pydantic pyproject.toml` returns nothing; full suite passes
+- [x] tests.yml parses and its command passes locally (115 passed)
+
+---
+
 ## Improvement history
 
 <!-- Entries are added by /improve — don't delete this section -->
@@ -107,3 +135,10 @@ to the next.
 - **Top concerns:** The Excel upload path parses user files with SheetJS `xlsx` 0.18.5 (npm), which has known prototype-pollution (CVE-2023-30533) and ReDoS (CVE-2024-22363) advisories; the fixed builds ship only from the SheetJS CDN, not npm. The advertised audit CLI has no working entrypoint: `python -m src.cli.audit` exits silently (no `__main__` guard), the `item-preflight` console script is not installed (no build-system config, top-level package named `src`), and the README never shows a CLI command. HANDOFF.md stops at 2026-06-23 while 32 commits landed on origin/main since (client-mode conversion, golden/drift CI gates, OG meta, gitleaks hook), and README/CLAUDE.md still say "Pydantic v2" although the engine moved to stdlib dataclasses on 2026-06-20 and `pydantic` is still a declared runtime dependency. Nice-to-have: 67 Ruff errors (58 line-length, 4 E402, 4 import-sort, 1 unused import); client-mode.yml comments say v0.2.1 but pin v0.2.2; `superfly/flyctl-actions/setup-flyctl@master` is unpinned; nginx.conf sets no security headers (CSP, X-Content-Type-Options). Healthy: 127/127 pytest pass, canonical drift gate clean, all four CI workflows green on the last origin/main push, .gitignore covers secrets and engagement data, no DOM-injection sinks in the frontend. Manual security/code-quality/data pass replaced the automated reviews.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch 2026-12-16, unattended)
+- **What was reviewed:** code, tests, CI workflows, dependencies, docs, workflow files, git history secrets (gitleaks), ce-code-review (6 reviewers, report-only)
+- **What was fixed:** CLI `__main__` guard + 2 module-entrypoint tests; pydantic dependency and stale Pydantic mentions removed; README CLI usage with flags and exit codes; tests.yml CI job for the tests/ suite. Tests 127 -> 129 passed (full run).
+- **Deferred:** xlsx advisories (dependency change, Needs you); console-script layout; nginx headers; Ruff; flyctl pin and client-mode.yml re-copy (Needs you); stale docs/solutions note. See the 2026-12-16 arc above.
+- **Next review:** 2027-03-16 (stable: feature work done since June; December commits were fleet copy sweeps)
