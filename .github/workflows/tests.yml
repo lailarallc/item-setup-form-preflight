@@ -1,0 +1,26 @@
+name: tests
+
+# Runs the engine/CLI unit suite under tests/ (validators, column matcher,
+# file parser, GTIN, schema loader, partner schemas, CLI). golden.yml runs only
+# tests_golden.py and client-mode.yml only tests_client_mode.py, so before this
+# workflow the tests/ suite ran nowhere in CI. Credential-free.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package + CLI + test deps
+        run: pip install -e ".[dev,cli]"
+      - name: Unit suite
+        run: python -m pytest tests -q
