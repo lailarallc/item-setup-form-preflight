@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import json
 import pathlib
+import subprocess
+import sys
 import textwrap
 
 from click.testing import CliRunner
@@ -278,3 +280,18 @@ class TestPartnerSchemas:
 
         assert result.exit_code in (0, 2)
         assert "Partner: KeHE" in result.output
+
+
+class TestModuleEntrypoint:
+    def test_python_m_runs_cli(self) -> None:
+        """`python -m src.cli.audit` reaches the click group (was a silent no-op)."""
+        root = pathlib.Path(__file__).resolve().parent.parent
+        proc = subprocess.run(
+            [sys.executable, "-m", "src.cli.audit", "--help"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert proc.returncode == 0, proc.stderr
+        assert "audit" in proc.stdout

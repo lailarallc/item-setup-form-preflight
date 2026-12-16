@@ -257,3 +257,7 @@ def audit(file: str, partner: str, output_format: str, accept_mapping: bool) -> 
 
     # Exit code: 0 = all pass, 2 = validation failures found
     sys.exit(2 if has_failures else 0)
+
+
+if __name__ == "__main__":
+    cli()
