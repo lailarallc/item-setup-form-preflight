@@ -7,7 +7,7 @@ Catch retailer item-setup rejections before you submit — a typed validation en
 ## What it does
 
 - **Codifies retailer and distributor item-setup requirements** as a YAML schema library — the field-level rules each partner enforces on new-item forms
-- **Validates your product data against those schemas** with a typed Pydantic v2 engine, flagging the errors that would cause a rejection: missing required fields, malformed identifiers, out-of-range values, format mismatches
+- **Validates your product data against those schemas** with a typed engine built on stdlib dataclasses, flagging the errors that would cause a rejection: missing required fields, malformed identifiers, out-of-range values, format mismatches
 - **Runs client-side via Pyodide (Python compiled to WebAssembly)** — you paste or upload product data in the browser and validation happens in browser memory; nothing is transmitted to a server
 - **Ships an audit CLI** (click + openpyxl) for running the same checks against spreadsheets from the command line
 
@@ -39,7 +39,7 @@ npm run build
 
 ## Tech stack
 
-- Python 3.12+ / Pydantic v2 (validation engine)
+- Python 3.12+ / stdlib dataclasses (validation engine)
 - YAML (partner schema library)
 - Pyodide/WASM (browser runtime)
 - Vite / Alpine.js / Tailwind CSS (frontend)
