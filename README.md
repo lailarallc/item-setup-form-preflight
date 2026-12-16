@@ -25,10 +25,12 @@ pip install -e ".[dev,cli]"   # validation engine + CLI + dev tools
 npm run dev                   # Vite dev server
 ```
 
-Run the audit CLI against a product master (exit 0 = all pass, 2 = bounces found):
+Run the audit CLI against a product master. `--accept-mapping` skips the column-mapping
+confirmation prompt; `--format json` gives machine-readable output. Exit codes: 0 = all
+pass, 1 = error or mapping rejected, 2 = bounces found.
 
 ```bash
-python -m src.cli.audit audit data/cinderhaven/product_master.csv --partner walmart
+python -m src.cli.audit audit data/cinderhaven/product_master.csv --partner walmart --accept-mapping
 ```
 
 Run the test suite:
