@@ -25,6 +25,12 @@ pip install -e ".[dev,cli]"   # validation engine + CLI + dev tools
 npm run dev                   # Vite dev server
 ```
 
+Run the audit CLI against a product master (exit 0 = all pass, 2 = bounces found):
+
+```bash
+python -m src.cli.audit audit data/cinderhaven/product_master.csv --partner walmart
+```
+
 Run the test suite:
 
 ```bash
