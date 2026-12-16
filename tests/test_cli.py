@@ -283,15 +283,32 @@ class TestPartnerSchemas:
 
 
 class TestModuleEntrypoint:
-    def test_python_m_runs_cli(self) -> None:
-        """`python -m src.cli.audit` reaches the click group (was a silent no-op)."""
-        root = pathlib.Path(__file__).resolve().parent.parent
-        proc = subprocess.run(
-            [sys.executable, "-m", "src.cli.audit", "--help"],
-            cwd=root,
+    """`python -m src.cli.audit` must reach the click group (was a silent no-op)."""
+
+    _ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+    def _run(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, "-m", "src.cli.audit", *args],
+            cwd=self._ROOT,
             capture_output=True,
             text=True,
             timeout=60,
         )
+
+    def test_lists_audit_subcommand_when_run_as_module(self) -> None:
+        proc = self._run("--help")
         assert proc.returncode == 0, proc.stderr
-        assert "audit" in proc.stdout
+        assert "Commands:" in proc.stdout, proc.stdout
+        assert any(
+            line.strip().startswith("audit") for line in proc.stdout.splitlines()
+        ), proc.stdout
+
+    def test_exits_2_when_module_run_finds_bounces(
+        self, tmp_path: pathlib.Path
+    ) -> None:
+        csv_file = _write_csv(tmp_path, _failing_walmart_csv())
+        proc = self._run(
+            "audit", str(csv_file), "--partner", "walmart", "--accept-mapping"
+        )
+        assert proc.returncode == 2, proc.stdout + proc.stderr
