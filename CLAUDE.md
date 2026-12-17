@@ -20,7 +20,7 @@ Medium
 ## Stack and tools
 
 - Primary language: Python 3.12+
-- Validation framework: Pydantic v2
+- Validation framework: stdlib dataclasses (Pydantic v2 until 2026-06-20; see DECISIONS.md)
 - Schema library: YAML (per-partner item-setup specs — the core reusable asset)
 - Browser runtime: Pyodide/WASM (Web Worker for non-blocking UI)
 - Build tool: Vite

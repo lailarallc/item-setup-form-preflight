@@ -7,7 +7,7 @@ Catch retailer item-setup rejections before you submit — a typed validation en
 ## What it does
 
 - **Codifies retailer and distributor item-setup requirements** as a YAML schema library — the field-level rules each partner enforces on new-item forms
-- **Validates your product data against those schemas** with a typed Pydantic v2 engine, flagging the errors that would cause a rejection: missing required fields, malformed identifiers, out-of-range values, format mismatches
+- **Validates your product data against those schemas** with a typed engine built on stdlib dataclasses, flagging the errors that would cause a rejection: missing required fields, malformed identifiers, out-of-range values, format mismatches
 - **Runs client-side via Pyodide (Python compiled to WebAssembly)** — you paste or upload product data in the browser and validation happens in browser memory; nothing is transmitted to a server
 - **Ships an audit CLI** (click + openpyxl) for running the same checks against spreadsheets from the command line
 
@@ -25,6 +25,14 @@ pip install -e ".[dev,cli]"   # validation engine + CLI + dev tools
 npm run dev                   # Vite dev server
 ```
 
+Run the audit CLI against a product master. `--accept-mapping` skips the column-mapping
+confirmation prompt; `--format json` gives machine-readable output. Exit codes: 0 = all
+pass, 1 = error or mapping rejected, 2 = bounces found.
+
+```bash
+python -m src.cli.audit audit data/cinderhaven/product_master.csv --partner walmart --accept-mapping
+```
+
 Run the test suite:
 
 ```bash
@@ -39,7 +47,7 @@ npm run build
 
 ## Tech stack
 
-- Python 3.12+ / Pydantic v2 (validation engine)
+- Python 3.12+ / stdlib dataclasses (validation engine)
 - YAML (partner schema library)
 - Pyodide/WASM (browser runtime)
 - Vite / Alpine.js / Tailwind CSS (frontend)

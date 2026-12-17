@@ -146,6 +146,13 @@ Each entry:
 - **Scope:** case-study/index.html (all partner names: national mass retailer, club retailer, Distributor A, Distributor B), src/js/components/partner-selector.js, src/engine/gtin/gtin_core.py hierarchy message, src/schemas/walmart.yaml description.
 - **Do not:** write "Item 360" or "Supplier One" on a user-facing surface, or put Walmart, Costco, UNFI or KeHE back in the case study. The tool's partner selector and schema names stay as they are (no Cinderhaven dollar figure).
 
+### 2026-12-16 — /improve batch calls (unattended; for Shawn's after-the-fact review)
+- **Remove pydantic from runtime dependencies.** Nothing imports it since the 2026-06-20 move to dataclasses; keeping it made every install pull pydantic-core for no use.
+- **Document `python -m src.cli.audit`, not `item-preflight`.** A wheel build shows setuptools packages `cli/` and `engine/` at top level, so the declared console script `src.cli.audit:cli` cannot import. Fixing the layout is a larger change; the module form works from the repo root.
+- **Add a separate tests.yml rather than widening golden.yml.** golden.yml's header says it runs only the golden lock with base deps; the unit suite needs the `cli` extra. A separate credential-free job keeps each gate's purpose clear.
+- **Safe defaults taken for owner-class items (no change made):** SheetJS xlsx upgrade path, client-mode.yml re-copy, flyctl action pin. All listed in HANDOFF.md Needs you.
+- **Not done: nginx security headers.** A CSP that blocks the Pyodide CDN or WebAssembly would break the live tool; it needs a browser check this batch could not run.
+
 ## Reversed / Superseded
 
 When a decision is overturned:

@@ -129,3 +129,16 @@ SQLite/pytest/Ruff). Ready for /clarify to scope the build arc.
 **State:** PR 4 (`fix/item-setup-system-name`) merged by Shawn. Branch deleted locally, worktree removed.
 
 **Next:** CLAUDE.md, engagement.demo.yml, docs and tests still say "Item 360" (left by ruling).
+
+## 2026-12-16 — /improve batch pass (unattended)
+
+**Branch / worktree:** `claude/improve-2026-12-16` at `C:\Users\mssha\projects\published\item-setup-form-preflight-improve-2026-12-16` (local commits only; not pushed or merged).
+
+**Did:** `python -m src.cli.audit` now runs the CLI (was a silent no-op), with two subprocess tests. Removed the unused pydantic dependency and stale Pydantic mentions. README shows the CLI command, flags and exit codes. New tests.yml runs the 115-test tests/ suite, which no workflow ran before. ce-code-review (report-only, 6 reviewers): 4 P3 findings fixed, 1 suppressed. Gitleaks: no findings in 88 commits or the tree. Full suite 127 -> 129 passed; golden 6/6, client-mode 8/8, drift gate clean.
+
+**Needs you:**
+1. SheetJS `xlsx` 0.18.5 (npm) carries CVE-2023-30533 (prototype pollution) and CVE-2024-22363 (ReDoS) on the Excel upload path. Fixed builds ship only from the SheetJS CDN. Recommend: switch package.json to `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`, rebuild, retest the Excel path. Not done: batch bars dependency changes.
+2. .github/workflows/client-mode.yml is stale (comments say v0.2.1 but pin v0.2.2; install URL and error hint name the old personal `MsShawnP/lailara-engagement` path). Re-copy from engagement-template; not edited here.
+3. fly-deploy.yml uses `superfly/flyctl-actions/setup-flyctl@master` (unpinned). Recommend pinning to a release SHA, fleet-wide.
+
+**Next:** Review and merge the branch (it changes CI and README; merge triggers the fly deploy, which rebuilds the same site — only a worker comment changed in shipped code). Then the Needs you items.

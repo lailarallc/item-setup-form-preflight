@@ -3,7 +3,7 @@
  *
  * File parsing, column matching, and schema diffing now run in JS
  * on the main thread. This worker handles only the four-tier
- * validation engine (Pydantic models + GTIN check digit), which
+ * validation engine (dataclass models + GTIN check digit), which
  * requires Python/Pyodide.
  */
 

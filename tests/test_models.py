@@ -1,4 +1,4 @@
-"""Tests for Pydantic v2 validation models."""
+"""Tests for the validation models (stdlib dataclasses)."""
 
 import pytest
 
