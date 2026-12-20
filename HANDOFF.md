@@ -154,3 +154,15 @@ SQLite/pytest/Ruff). Ready for /clarify to scope the build arc.
 **Next:** Upgrade vite and the other build tools npm audit lists.
 
 ---
+
+## 2026-12-20 16:26
+
+**What changed:** npm audit 5 findings to 0: js-yaml 5.6.1, vite 6.4.6, lockfile only (PR #14, e337de9)
+
+**Why:** OPEN-ITEMS #37; js-yaml was the one production finding (four DoS advisories).
+
+**State:** Deployed. All five YAML files parse identically under both js-yaml versions; 129 tests pass. Live: the four partners render and the demo validates 50 SKUs end to end at 1440. Chrome logs 'An unknown error occurred when fetching the script' once per load, but the Pyodide worker still loads and runs.
+
+**Next:** Find which request raises that console error (the worker fetch shows no status in the network log).
+
+---
