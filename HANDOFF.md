@@ -142,3 +142,15 @@ SQLite/pytest/Ruff). Ready for /clarify to scope the build arc.
 3. fly-deploy.yml uses `superfly/flyctl-actions/setup-flyctl@master` (unpinned). Recommend pinning to a release SHA, fleet-wide.
 
 **Next:** Review and merge the branch (it changes CI and README; merge triggers the fly deploy, which rebuilds the same site — only a worker comment changed in shipped code). Then the Needs you items.
+
+## 2026-12-20 10:53
+
+**What changed:** SheetJS is 0.20.3 (was 0.18.5, two advisories), and the Fly deploy waits for tests with setup-flyctl pinned to 1.6
+
+**Why:** SheetJS reads visitors' uploads, and the npm copy never got the fixes (NEEDS-YOU #143, #144).
+
+**State:** A real 50-row upload gives identical rows, results and page text before and after. npm audit still lists 5 build-tool packages, vite among them; none ships to visitors.
+
+**Next:** Upgrade vite and the other build tools npm audit lists.
+
+---

@@ -159,3 +159,10 @@ When a decision is overturned:
 1. Strike through the original entry above (don't delete)
 2. Add a new entry below with the replacement decision
 3. Note the link in both directions
+
+### 2026-12-20 — SheetJS comes from the maker's own site, at 0.20.3
+
+- **Decision:** `xlsx` installs from `https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz`, locked by hash in `package-lock.json`.
+- **Why:** The npm copy stopped at 0.18.5 and has two open advisories (CVE-2023-30533, CVE-2024-22363) on the path that reads visitors' files. SheetJS publishes fixes only on its own site.
+- **Checked:** The same 50-row workbook, uploaded in a real browser before and after, gives the same parsed rows, results and page text in two time zones. An empty and a corrupt file give the same error messages.
+- **Do not:** Change it back to a plain `^0.x` version; npm would fetch the old copy. `npm audit` and Dependabot don't watch this source, so check cdn.sheetjs.com by hand.
