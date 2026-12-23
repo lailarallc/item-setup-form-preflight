@@ -166,3 +166,11 @@ When a decision is overturned:
 - **Why:** The npm copy stopped at 0.18.5 and has two open advisories (CVE-2023-30533, CVE-2024-22363) on the path that reads visitors' files. SheetJS publishes fixes only on its own site.
 - **Checked:** The same 50-row workbook, uploaded in a real browser before and after, gives the same parsed rows, results and page text in two time zones. An empty and a corrupt file give the same error messages.
 - **Do not:** Change it back to a plain `^0.x` version; npm would fetch the old copy. `npm audit` and Dependabot don't watch this source, so check cdn.sheetjs.com by hand.
+
+## 2026-12-23 — Sample on arrival runs the real engine
+
+- **Decision:** on arrival the readiness page runs the sample product list through the same parse, column match and validation path a visitor's file takes, against Walmart, and shows that report.
+- **Alternatives:** (a) a stored copy of the sample results. Rejected: a second source for the same figures, which would drift when a schema changes. (b) Wait for a click, as before. Rejected: the owner's plan asks for a sample on arrival.
+- **Why:** the headline count is produced at load by the engine, so it cannot disagree with the tool. Cost: the report appears only after the engine has downloaded. The upload screen is shown and usable until then.
+- **Guard:** if the visitor starts their own file before the sample is ready, the sample stands down; it never replaces a visitor's file.
+

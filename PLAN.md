@@ -5,6 +5,24 @@ session. For session-by-session state, see HANDOFF.md.
 
 ---
 
+## 2027 refresh pass (2026-12-23, branch refresh-2027)
+
+Owner-directed, from the "Lailara 2027 plan, version 3" doc. One pass, one pull request.
+
+- [x] Sample on arrival: the readiness page runs the sample product list against Walmart and opens on the report; buttons re-run it for Costco, UNFI and KeHE; "Check Your Own File" goes to the upload screen. The upload screen is usable while the sample loads, and a failed load leaves the visitor there with no error
+- [x] The page says the visitor's file is read in the browser tab and stays on their computer (checked in the code: the only `fetch` in the app is for the sample file)
+- [x] 2027 colors in `src/css/main.css` (logo green buttons and menu highlight, deep navy headings, berry warnings in place of orange, dark forest footer and dark card); Source Serif 4 headings; Playfair fonts removed; shared tab icon
+- [x] Header with the Lailara LLC wordmark and the tool name on all three pages; three-lane footer; content width 1200px
+- [x] "Counted" headline, first-person line, invented-company sentence; headings in title case on the readiness page
+- [x] Closing "How to Check These Figures" section
+- [x] The "free read" and "No call" offers and the /services link are replaced by "Describe it in writing. I reply within one business day."
+- [ ] Schema Diff and Case Study pages got the header, footer, colors and font only. Their copy and headings are unchanged; the case study waits for the Cinderhaven rerun
+- [ ] New screenshot, video and share image: redone once and last (website repo)
+
+Checked in a local test copy at 1440 and 375 (no sideways scroll; sample report loads; partner switch and own-file path work). The test copy took the Excel reader and the Python runtime from the npm registry, because their download hosts are blocked in the build session; the committed code still loads both from their usual hosts.
+
+---
+
 ## Goal
 
 Build a client-side readiness tool where a user drops a product master
