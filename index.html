@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Item Setup Pre-flight | Lailara LLC</title>
-  <meta name="description" content="Retailer item-setup pre-flight check. Drop a product master, pick a partner, get a plain-English readiness verdict.">
+  <meta name="description" content="Retailer item setup pre-flight check. The page opens on a worked sample. Drop your own product master, pick a partner, and get a plain-English readiness verdict. Your file stays on your computer.">
 
   <meta property="og:title" content="Item Setup Pre-flight">
   <meta property="og:description" content="Drop a product master, pick a partner, and get a plain-English readiness verdict before you submit the new-item form.">
@@ -19,37 +19,83 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://lailarallc.com/og/s/preflight.png">
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/src/css/main.css">
 </head>
 <body x-data class="min-h-screen">
 
   <!-- Navigation -->
   <nav class="border-b border-london-85" style="background-color: var(--color-canvas);">
-    <div class="mx-auto flex items-center justify-between" style="max-width: var(--width-content); height: 60px; padding: 0 24px;">
-      <a href="/" class="font-serif text-[22px] font-bold no-underline" style="color: var(--color-london-5); letter-spacing: -0.01em;">
-        Item Setup Pre-flight
-      </a>
-      <div class="flex gap-6 font-sans text-[15px]" style="color: var(--color-london-20);">
-        <a href="/" class="no-underline font-semibold" style="color: var(--color-london-5); border-bottom: 2px solid var(--color-red-42); padding-bottom: 2px;">Readiness</a>
-        <a href="/schema-diff/" class="no-underline hover:text-red-42" style="color: var(--color-london-20);">Schema Diff</a>
-        <a href="/case-study/" class="no-underline hover:text-red-42" style="color: var(--color-london-20);">Case Study</a>
+    <div class="mx-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2" style="max-width: var(--width-content); min-height: 72px; padding: 12px 24px;">
+      <div class="flex items-baseline gap-4">
+        <a href="https://lailarallc.com" target="_blank" rel="noopener" class="font-serif text-[24px] font-bold no-underline" style="color: var(--color-chicago-10); letter-spacing: -0.01em;">Lailara LLC</a>
+        <a href="/" class="no-underline font-sans text-[13px] uppercase" style="color: var(--color-london-35); letter-spacing: 0.04em;">Item Setup Pre-flight</a>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-1 font-sans text-[15px]" style="color: var(--color-london-20);">
+        <a href="/" class="no-underline font-semibold" style="color: var(--color-chicago-10); border-bottom: 2px solid var(--color-hk-25); padding-bottom: 2px;">Readiness</a>
+        <a href="/schema-diff/" class="no-underline hover:text-hk-25" style="color: var(--color-london-20);">Schema Diff</a>
+        <a href="/case-study/" class="no-underline hover:text-hk-25" style="color: var(--color-london-20);">Case Study</a>
       </div>
     </div>
   </nav>
 
   <!-- Main content -->
-  <main class="mx-auto" style="max-width: var(--width-content); padding: 48px 24px;">
+  <main id="readiness-page" class="mx-auto" style="max-width: var(--width-content); padding: 48px 24px;">
 
     <!-- Page header -->
-    <header style="margin-bottom: var(--spacing-section);">
-      <h1 class="font-serif text-[22px] font-bold" style="color: var(--color-london-5); margin-bottom: 8px;">
-        Catch item-setup rejections before you submit
+    <header style="margin-bottom: var(--spacing-section);" x-show="!$store.app.isSample" x-cloak>
+      <h1 class="font-serif text-[30px] font-bold" style="margin-bottom: 8px; line-height: 1.2;">
+        Catch Item Setup Rejections Before You Submit
       </h1>
       <p class="font-sans" style="color: var(--color-london-35); max-width: var(--width-body); font-size: 17px; line-height: 1.6;">
         Drop a product master (Excel or CSV), pick a retailer or distributor,
         and get a plain-English verdict on exactly which fields will bounce and why.
-        Everything runs in your browser. The file never leaves this page.
+        Your file is read in this browser tab and stays on your computer. It is not sent anywhere.
       </p>
+      <p class="font-sans text-[14px]" style="color: var(--color-london-35); margin-top: 12px;" x-show="$store.app.sampleLoading" x-cloak>
+        Loading the sample report. You can start with your own file without waiting.
+      </p>
+    </header>
+
+    <!-- Sample on arrival: the answer first -->
+    <header style="margin-bottom: 32px; max-width: 760px;" x-show="$store.app.isSample && $store.app.currentStep === 5" x-data="resultsDisplay" x-cloak>
+      <p class="font-sans text-[13px] uppercase" style="color: var(--color-hk-25); letter-spacing: 0.06em; border-bottom: 1px solid var(--color-hk-25); padding-bottom: 8px; margin-bottom: 16px;">
+        Item Setup Pre-flight &middot; Sample Product List
+      </p>
+      <h1 class="font-serif text-[30px] font-bold" style="line-height: 1.2; margin-bottom: 16px;">
+        <span x-text="summary.failing"></span> of the <span x-text="summary.totalRows"></span> products in this sample would bounce at <span x-text="partnerName"></span> item setup.
+      </h1>
+      <p class="font-sans text-[14px]" style="color: var(--color-london-35); margin-bottom: 16px;">
+        <span class="text-[12px] font-semibold uppercase" style="color: var(--color-hk-25); border: 1px solid var(--color-hk-25); border-radius: var(--radius-standard); padding: 0 6px; margin-right: 6px; letter-spacing: 0.04em;">Counted</span>
+        by the validator, row by row, a moment ago in this browser tab. Every row is in the report below.
+      </p>
+      <p class="font-sans" style="font-size: 17px; line-height: 1.6; margin-bottom: 8px;">
+        I wrote each partner's item setup requirements down as rules, then ran this product list against them. Open any row to see the field and the rule it broke, or run your own file the same way.
+      </p>
+      <p class="font-sans text-[14px]" style="color: var(--color-london-35); margin-bottom: 20px;">
+        The sample is the product list of Cinderhaven Provisions, an invented company, and it is a synthetic dataset. Your own file is read in this browser tab and stays on your computer.
+      </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          class="font-sans text-[14px] font-semibold cursor-pointer"
+          style="background-color: var(--color-hk-25); color: #ffffff; border: none; border-radius: var(--radius-standard); padding: 10px 24px; min-height: 44px;"
+          @click="$store.app.reset()"
+        >
+          Check Your Own File
+        </button>
+        <span class="font-sans text-[14px]" style="color: var(--color-london-35);">Same sample, another partner:</span>
+        <template x-for="p in [['walmart','Walmart'],['costco','Costco'],['unfi','UNFI'],['kehe','KeHE']]" :key="p[0]">
+          <button
+            class="font-sans text-[14px] cursor-pointer"
+            style="background: none; border: 1px solid var(--color-london-40); border-radius: var(--radius-standard); padding: 8px 14px; min-height: 44px; color: var(--color-london-20);"
+            x-show="$store.app.selectedPartner !== p[0]"
+            :disabled="$store.app.sampleLoading"
+            @click="window.runSample(p[0])"
+            x-text="p[1]"
+          ></button>
+        </template>
+      </div>
     </header>
 
     <!-- Validation error banner -->
@@ -144,10 +190,10 @@
           style="background: none; border: 1px solid var(--color-london-85); border-radius: var(--radius-standard); padding: 10px 24px; color: var(--color-london-20);"
           @click="loadSampleData()"
         >
-          See it in action
+          Use the Sample Product List
         </button>
         <p class="font-sans text-[13px] mt-2" style="color: var(--color-london-40);">
-          Loads a 50-SKU product master with real-world data gaps.
+          Loads an invented 50-product list with gaps left in it on purpose.
         </p>
       </div>
     </section>
@@ -181,7 +227,7 @@
       </div>
 
       <h2 class="font-serif text-[18px] font-bold" style="color: var(--color-london-5); margin-bottom: 16px;">
-        Select partner
+        Select Partner
       </h2>
       <p class="font-sans text-[14px]" style="color: var(--color-london-35); margin-bottom: 24px;">
         Which retailer or distributor is this submission for?
@@ -253,7 +299,7 @@
       </div>
 
       <h2 class="font-serif text-[18px] font-bold" style="color: var(--color-london-5); margin-bottom: 8px;">
-        Column mapping
+        Column Mapping
       </h2>
       <p class="font-sans text-[14px]" style="color: var(--color-london-35); margin-bottom: 24px;">
         Review how your file columns map to the partner's schema fields.
@@ -370,10 +416,10 @@
       <div class="flex gap-3">
         <button
           class="font-sans text-[14px] font-semibold cursor-pointer"
-          style="background-color: var(--color-chicago-20); color: #ffffff; border: none; border-radius: var(--radius-standard); padding: 10px 24px;"
+          style="background-color: var(--color-hk-25); color: #ffffff; border: none; border-radius: var(--radius-standard); padding: 10px 24px;"
           @click="confirmMapping()"
         >
-          Run validation
+          Run the Check
         </button>
         <button
           class="font-sans text-[14px] cursor-pointer"
@@ -427,7 +473,7 @@
       >
         <div class="flex items-baseline justify-between mb-3">
           <h2 class="font-serif text-[22px] font-bold" :style="{ 'color': summaryVerdictStyle.text }">
-            <span x-text="partnerName"></span> readiness
+            <span x-text="partnerName"></span> Readiness
           </h2>
           <span
             class="font-sans text-[12px] font-semibold px-3 py-1"
@@ -445,69 +491,33 @@
         </div>
       </div>
 
-      <!-- Lailara results CTA -->
+      <!-- What the result means, and where to write -->
       <div
         class="border font-sans"
-        style="border-color: var(--color-london-85); border-radius: var(--radius-standard); padding: 24px; margin-bottom: 24px;"
+        style="border-color: var(--color-london-85); border-radius: var(--radius-standard); padding: 24px; margin-bottom: 24px; background-color: #ffffff;"
+        x-show="!$store.app.isSample"
       >
-        <template x-if="summary.failing > 0">
-          <div>
-            <h2 class="font-serif text-[20px] font-bold mb-2" style="color: var(--color-london-5);">
-              <span x-text="summary.failing"></span> of your rows will bounce at <span x-text="partnerName"></span>.
-            </h2>
-            <p class="text-[14px] mb-4" style="color: var(--color-london-20); line-height: 1.5; max-width: 640px;">
-              These are the fields <span x-text="partnerName"></span> rejects at item setup. Send me your file and I&rsquo;ll tell you which ones will actually cost you: the rejections, the resubmissions, and what they add up to. You&rsquo;ll get it back in writing. No call.
-            </p>
-            <a
-              :href="mailtoLink"
-              class="font-sans text-[14px] font-semibold inline-block"
-              style="background-color: var(--color-chicago-20); color: #ffffff; border-radius: var(--radius-standard); padding: 10px 24px; text-decoration: none;"
-            >
-              Send my file to Shawn for a free read
-            </a>
-            <p class="text-[12px] mt-2 mb-3" style="color: var(--color-london-35);">
-              Opens your email app with the summary filled in. Attach your file and send.
-            </p>
-            <a
-              href="https://lailarallc.com/services"
-              target="_blank"
-              rel="noopener"
-              class="text-[14px] font-semibold underline"
-              style="color: var(--color-chicago-20);"
-            >
-              See how the full audit works →
-            </a>
-          </div>
-        </template>
-        <template x-if="summary.failing === 0">
-          <div>
-            <h2 class="font-serif text-[20px] font-bold mb-2" style="color: var(--color-london-5);">
-              Your file is <span x-text="partnerName"></span>-ready.
-            </h2>
-            <p class="text-[14px] mb-4" style="color: var(--color-london-20); line-height: 1.5; max-width: 640px;">
-              Passing pre-flight is the part most brands trip on. Want the same check against your other retailers, or across your full product master? Send me the file and I&rsquo;ll write back with what I find. No call.
-            </p>
-            <a
-              :href="cleanMailtoLink"
-              class="font-sans text-[14px] font-semibold inline-block"
-              style="background-color: var(--color-chicago-20); color: #ffffff; border-radius: var(--radius-standard); padding: 10px 24px; text-decoration: none;"
-            >
-              Send me your file for a free read
-            </a>
-            <p class="text-[12px] mt-2 mb-3" style="color: var(--color-london-35);">
-              Opens your email app with a note filled in. Attach your file and send.
-            </p>
-            <a
-              href="https://lailarallc.com/services"
-              target="_blank"
-              rel="noopener"
-              class="text-[14px] font-semibold underline"
-              style="color: var(--color-chicago-20);"
-            >
-              See how the full audit works →
-            </a>
-          </div>
-        </template>
+        <h2 class="font-serif text-[20px] font-bold mb-2" x-show="summary.failing > 0">
+          <span x-text="summary.failing"></span> of your rows will bounce at <span x-text="partnerName"></span>.
+        </h2>
+        <h2 class="font-serif text-[20px] font-bold mb-2" x-show="summary.failing === 0">
+          Your file is <span x-text="partnerName"></span>-ready.
+        </h2>
+        <p class="text-[14px] mb-3" style="color: var(--color-london-20); line-height: 1.5; max-width: 640px;" x-show="summary.failing > 0">
+          Each failing row below names the field and the rule it broke. Fix those fields and run the file again.
+        </p>
+        <p class="text-[14px] mb-3" style="color: var(--color-london-20); line-height: 1.5; max-width: 640px;" x-show="summary.failing === 0">
+          Every row passes this partner's presence, format and GTIN rules. Run the same file against your other partners before you submit.
+        </p>
+        <a
+          href="https://lailarallc.com/contact"
+          target="_blank"
+          rel="noopener"
+          class="text-[14px] font-semibold underline"
+          style="color: var(--color-chicago-20);"
+        >
+          Have a product file you are unsure about? Describe it in writing. I reply within one business day.
+        </a>
       </div>
 
       <!-- View toggle -->
@@ -642,7 +652,7 @@
           x-show="summary.errorTypeCounts && Object.keys(summary.errorTypeCounts).length > 0"
         >
           <h3 class="font-serif text-[16px] font-bold mb-4" style="color: var(--color-london-5);">
-            Issues by type
+            Issues by Type
           </h3>
           <template x-for="(count, errorType) in (summary.errorTypeCounts || {})" :key="errorType">
             <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--color-london-85);">
@@ -659,7 +669,7 @@
           x-show="summary.topFailingFields && summary.topFailingFields.length > 0"
         >
           <h3 class="font-serif text-[16px] font-bold mb-4" style="color: var(--color-london-5);">
-            Most common failing fields
+            Most Common Failing Fields
           </h3>
           <template x-for="item in (summary.topFailingFields || [])" :key="item.field">
             <div class="flex items-center justify-between py-2" style="border-bottom: 1px solid var(--color-london-85);">
@@ -700,27 +710,51 @@
       <div class="flex gap-3 mt-8" style="padding-top: 24px; border-top: 1px solid var(--color-london-85);">
         <button
           class="font-sans text-[14px] font-semibold cursor-pointer"
-          style="background-color: var(--color-chicago-20); color: #ffffff; border: none; border-radius: var(--radius-standard); padding: 10px 24px;"
+          style="background-color: var(--color-hk-25); color: #ffffff; border: none; border-radius: var(--radius-standard); padding: 10px 24px;"
           @click="startOver()"
         >
-          New check
+          New Check
         </button>
         <button
           class="font-sans text-[14px] cursor-pointer"
           style="background: none; border: 1px solid var(--color-london-85); border-radius: var(--radius-standard); padding: 10px 24px; color: var(--color-london-20);"
           @click="$store.app.setStep(3)"
         >
-          Back to mapping
+          Back to Mapping
         </button>
       </div>
+    </section>
+
+
+    <!-- How to check -->
+    <section class="font-sans" style="margin-top: var(--spacing-section); padding-top: 32px; border-top: 1px solid var(--color-london-85); max-width: 760px; font-size: 17px; line-height: 1.6;">
+      <h2 class="font-serif text-[22px] font-bold" style="margin-bottom: 16px;">How to Check These Figures</h2>
+      <ol style="padding-left: 22px; list-style: decimal;">
+        <li style="margin-bottom: 12px;">
+          <strong>Open one failing row.</strong> It names the field and the rule it broke. The count at the top is the number of rows with at least one such failure.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Read the rule.</strong> <a href="/schema-diff/" class="underline" style="color: var(--color-chicago-20);">Schema Diff</a> lists each partner's fields side by side, with which are required and in what format.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Break one yourself.</strong> Download the <a href="/sample/product_master.csv" download class="underline" style="color: var(--color-chicago-20);">sample file</a>, blank a required field on a passing row, and drop the file back in. That row should now fail on that field.
+        </li>
+        <li style="margin-bottom: 12px;">
+          <strong>Take the code.</strong> The rules are the YAML files in the <a href="https://github.com/lailarallc/item-setup-form-preflight" target="_blank" rel="noopener" class="underline" style="color: var(--color-chicago-20);">public repository</a>, with the tests beside them. The check covers presence, format, conditional requirements and GTIN structure. It does not submit anything to a retailer.
+        </li>
+      </ol>
+      <p style="margin-top: 8px;"><a href="/case-study/" class="underline" style="color: var(--color-chicago-20);">Read the write-up</a></p>
     </section>
 
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-london-85 mt-auto">
-    <div class="mx-auto font-sans text-[14px]" style="max-width: var(--width-content); padding: 24px; color: var(--color-london-35);">
-      Built by <a href="https://lailarallc.com" class="underline" style="color: var(--color-london-20);">Lailara LLC</a>: data hygiene and process hygiene.
+  <footer class="mt-auto" style="background-color: var(--color-card-bg); margin-top: 48px;">
+    <div class="mx-auto font-sans text-[14px]" style="max-width: var(--width-content); padding: 32px 24px; color: var(--color-card-subtitle);">
+      <p>Built by <a href="https://lailarallc.com" class="underline" style="color: #ffffff;">Lailara LLC</a>: data operations, data and process hygiene, and business intelligence.</p>
+      <p class="text-[12px]" style="color: var(--color-card-muted); margin-top: 8px; max-width: 720px;">
+        Cinderhaven Provisions is an invented company, and its product list is a synthetic dataset. The partner rules are written from each partner's published item setup requirements. Not affiliated with any retailer or distributor.
+      </p>
     </div>
   </footer>
 

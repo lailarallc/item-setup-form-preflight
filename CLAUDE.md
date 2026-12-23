@@ -29,7 +29,7 @@ Medium
 - Data store: SQLite (Cinderhaven case-study data)
 - Testing: pytest
 - Linting: Ruff
-- Fonts: Self-hosted woff2 (Playfair Display, Source Sans 3)
+- Fonts: Self-hosted woff2 (Source Serif 4 at weight 600 for headings, Source Sans 3)
 - Reused dependency: GTIN Validator (from portfolio)
 
 ## Project files

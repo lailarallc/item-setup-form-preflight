@@ -178,3 +178,15 @@ SQLite/pytest/Ruff). Ready for /clarify to scope the build arc.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-23 — 2027 refresh pass
+
+**What changed:** The readiness page opens on the sample report (29 of 50 products would bounce at Walmart item setup, counted at load). New colors and heading font on all three pages, shared tab icon, new header and footer, a "Counted" headline, a first-person line and a closing "How to Check These Figures" section. The old "free read" offer is replaced by the written-contact line.
+
+**Why:** Owner's 2027 refresh plan. No rule, schema or engine file changed.
+
+**State:** 121 tests pass; drift gate clean. Checked in a local test copy at 1440 and 375 (see PLAN). The live Pyodide and SheetJS hosts could not be reached from the build session, so the first real check of those two downloads is the live site.
+
+**Next:** Schema Diff and Case Study copy and headings; the case study waits for the Cinderhaven rerun.
+
+---
